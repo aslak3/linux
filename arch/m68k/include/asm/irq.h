@@ -25,7 +25,7 @@
 #define NR_IRQS	32
 #elif defined(CONFIG_APOLLO)
 #define NR_IRQS	24
-#elif defined(CONFIG_HP300)
+#elif defined(CONFIG_HP300) || defined(CONFIG_MAXI030)
 #define NR_IRQS	8
 #else
 #define NR_IRQS	0
