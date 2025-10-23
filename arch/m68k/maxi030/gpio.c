@@ -28,7 +28,7 @@
 static void maxi030core_gpio_set(struct gpio_chip *chip, unsigned int gpio,
 	int value)
 {
-	outb(value & 1, LED);
+	writeb(value & 1, LED);
 }
 
 struct gpio_chip maxi030core_gpio_chip = {

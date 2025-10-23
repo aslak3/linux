@@ -17,7 +17,7 @@ void maxi030core_irq_mask(struct irq_data *data);
 
 irqreturn_t timer_handler(int irq, void *dev_id)
 {
-	outb(0x01, MAXI030_CORE_TIMERCONTROL);
+	writeb(0x01, MAXI030_CORE_TIMERCONTROL);
 
 	legacy_timer_tick(1);
 	timer_heartbeat();
@@ -41,18 +41,18 @@ void maxi030core_irq_unmask(struct irq_data *data)
 {
 	uint8_t pass;
 
-	pass = inb(MAXI030_CORE_INT_PASS);
+	pass = readb(MAXI030_CORE_INT_PASS);
 	pass |= 1 << (data->irq - IRQ_AUTO_1);
-	outb(pass, MAXI030_CORE_INT_PASS);
+	writeb(pass, MAXI030_CORE_INT_PASS);
 }
 
 void maxi030core_irq_mask(struct irq_data *data)
 {
 	uint8_t pass;
 
-	pass = inb(MAXI030_CORE_INT_PASS);
+	pass = readb(MAXI030_CORE_INT_PASS);
 	pass &= ~(1 << (data->irq - IRQ_AUTO_1));
-	outb(pass, MAXI030_CORE_INT_PASS);
+	writeb(pass, MAXI030_CORE_INT_PASS);
 }
 
 

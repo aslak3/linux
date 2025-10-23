@@ -132,19 +132,23 @@ void maxi030_sched_init(void)
 		panic("Couldn't register timer int");
 
 	/* 100HZ timer in FPGA with clock @ 40MHz */
-//	outb(6, MAXI030_CORE_TIMERCOUNTU);
-//	outb(26, MAXI030_CORE_TIMERCOUNTM);
-//	outb(126, MAXI030_CORE_TIMERCOUNTL);
+//	writeb(6, MAXI030_CORE_TIMERCOUNTU);
+//	writeb(26, MAXI030_CORE_TIMERCOUNTM);
+//	writeb(126, MAXI030_CORE_TIMERCOUNTL);
 	/* 100Hz timer in FPGA with clock @ 20MHz */
-//	outb(0x03, MAXI030_CORE_TIMERCOUNTU);
-//	outb(0x0d, MAXI030_CORE_TIMERCOUNTM);
-//	outb(0x40, MAXI030_CORE_TIMERCOUNTL);
+//	writeb(0x03, MAXI030_CORE_TIMERCOUNTU);
+//	writeb(0x0d, MAXI030_CORE_TIMERCOUNTM);
+//	writeb(0x40, MAXI030_CORE_TIMERCOUNTL);
 	/* 100Hz timer in FPGA with clock @ 32MHz */
-	outb(0x04, MAXI030_CORE_TIMERCOUNTU);
-	outb(0xe2, MAXI030_CORE_TIMERCOUNTM);
-	outb(0x00, MAXI030_CORE_TIMERCOUNTL);
+//	writeb(0x04, MAXI030_CORE_TIMERCOUNTU);
+//	writeb(0xe2, MAXI030_CORE_TIMERCOUNTM);
+//	writeb(0x00, MAXI030_CORE_TIMERCOUNTL);
+	/* 100Hz timer in FPGA with clock @ 25MHz */
+	writeb(0x03, MAXI030_CORE_TIMERCOUNTU);
+	writeb(0xd0, MAXI030_CORE_TIMERCOUNTM);
+	writeb(0x90, MAXI030_CORE_TIMERCOUNTL);
 	
-	outb(0x01, MAXI030_CORE_TIMERCONTROL);
+	writeb(0x01, MAXI030_CORE_TIMERCONTROL);
 }
 
 void __init config_maxi030(void)

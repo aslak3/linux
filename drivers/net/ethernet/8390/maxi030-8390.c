@@ -254,7 +254,7 @@ static int maxi030_8390_close(struct net_device *dev)
 	return 0;
 }
 
-static int maxi030_8390_remove_one(struct platform_device *pdev)
+static void maxi030_8390_remove_one(struct platform_device *pdev)
 {
 	struct net_device *dev = platform_get_drvdata(pdev);
 
@@ -265,8 +265,6 @@ static int maxi030_8390_remove_one(struct platform_device *pdev)
 	release_mem_region(ZTWO_PADDR(dev->base_addr), NE_IO_EXTENT);
 #endif
 	free_netdev(dev);
-
-	return 0;
 }
 
 static const struct net_device_ops maxi030_8390_netdev_ops = {

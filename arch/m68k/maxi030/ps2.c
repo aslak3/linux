@@ -170,8 +170,8 @@ static int maxi030_ps2_probe(struct platform_device *pdev)
 		serios[c]->write			= maxi030_ps2_write;
 		serios[c]->open				= maxi030_ps2_open;
 		serios[c]->close			= maxi030_ps2_close;
-		strlcpy(serios[c]->name, dev_name(&pdev->dev), sizeof(serios[c]->name));
-		strlcpy(serios[c]->phys, dev_name(&pdev->dev), sizeof(serios[c]->phys));
+		strncpy(serios[c]->name, dev_name(&pdev->dev), sizeof(serios[c]->name));
+		strncpy(serios[c]->phys, dev_name(&pdev->dev), sizeof(serios[c]->phys));
 		serios[c]->port_data		= &maxi030_ps2->ports[c];
 		serios[c]->dev.parent		= &pdev->dev;
 		maxi030_ps2->ports[c].io	= serios[c];
@@ -191,15 +191,13 @@ static int maxi030_ps2_probe(struct platform_device *pdev)
 /*
  * Remove one device from this driver.
  */
-static int maxi030_ps2_remove(struct platform_device *pdev)
+static void maxi030_ps2_remove(struct platform_device *pdev)
 {
 	struct maxi030_ps2 *maxi030_ps2 = platform_get_drvdata(pdev);
 	int c;
 
 	for (c = 0; c < NR_PORTS; c++)
 		serio_unregister_port(maxi030_ps2->ports[c].io);
-
-	return 0;
 }
 
 /*

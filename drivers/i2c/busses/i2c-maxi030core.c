@@ -254,7 +254,7 @@ static int maxi030core_i2c_probe(struct platform_device *pdev)
 #endif
 	adap = &i2c_dev->adapter;
 	i2c_set_adapdata(adap, i2c_dev);
-	strlcpy(adap->name, "MAXI030 Core I2C adapter", sizeof(adap->name));
+	strncpy(adap->name, "MAXI030 Core I2C adapter", sizeof(adap->name));
 	adap->owner = THIS_MODULE;
 	adap->algo = &maxi030core_i2c_algo;
 	adap->dev.parent = &pdev->dev;
@@ -272,13 +272,11 @@ static int maxi030core_i2c_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int maxi030core_i2c_remove(struct platform_device *pdev)
+static void maxi030core_i2c_remove(struct platform_device *pdev)
 {
 	struct maxi030core_i2c_dev *i2c_dev = platform_get_drvdata(pdev);
 
 	i2c_del_adapter(&i2c_dev->adapter);
-
-	return 0;
 }
 
 static struct platform_driver maxi030core_i2c_driver = {
